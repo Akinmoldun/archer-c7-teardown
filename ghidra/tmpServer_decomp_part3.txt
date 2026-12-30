@@ -1,0 +1,925 @@
+/* ===== FUN_0041a154 @ 0x41a154 hits=[uci] ===== */
+
+undefined4 FUN_0041a154(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.network");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppNetwork.c:514","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00423ca4,0);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041a350 @ 0x41a350 hits=[auth, uci] ===== */
+
+undefined4 FUN_0041a350(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.administration");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppAuth.c:68","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00423e60,&PTR_s_username_00423e90);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041a43c @ 0x41a43c hits=[auth, uci] ===== */
+
+undefined4 FUN_0041a43c(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.administration");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppAuth.c:108","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00423ec0,&DAT_00423f10);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+      FUN_0040ce78();
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041a4e0 @ 0x41a4e0 hits=[system, uci] ===== */
+
+undefined4 FUN_0041a4e0(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.status");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppSysInfo.c:160","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00423f20,&PTR_s_ip_addr_00423f50);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppSysInfo.c:165","get system infomation failed");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041a720 @ 0x41a720 hits=[system] ===== */
+
+undefined4 FUN_0041a720(char *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  char *__src;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.system");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppSysInfo.c:295","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00424080,&PTR_DAT_004240b0);
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppSysInfo.c:300","get system mode failed");
+    }
+    else {
+      iVar2 = strcmp(param_1,"router");
+      if (iVar2 == 0) {
+        __src = "Router";
+      }
+      else {
+        __src = "AP";
+      }
+      uVar3 = 0;
+      strcpy(param_1,__src);
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041aa00 @ 0x41aa00 hits=[system] ===== */
+
+undefined4 FUN_0041aa00(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.system");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppSysInfo.c:388","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",0,&PTR_DAT_004241a0,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppSysInfo.c:393","kickoff web failed");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041aab0 @ 0x41aab0 hits=[firmware] ===== */
+
+undefined4 FUN_0041aab0(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.firmware");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppSysTools.c:100","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",0,&PTR_DAT_00424290,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppSysTools.c:106","reboot error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041ab5c @ 0x41ab5c hits=[firmware] ===== */
+
+undefined4 FUN_0041ab5c(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.firmware");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppSysTools.c:124","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",0,&PTR_DAT_004242c0,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppSysTools.c:130","reset error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041acf0 @ 0x41acf0 hits=[uci] ===== */
+
+undefined4 FUN_0041acf0(undefined1 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  char *pcVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  undefined1 *puVar7;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.parental_control");
+  if (iVar1 == 0) {
+    FUN_00402db4("tpAppParentalControl.c:982","lua_open");
+    return 0xffffffff;
+  }
+  FUN_00402db4("tpAppParentalControl.c:986","parental_control set gParentCtrl");
+  DAT_0043d3ac = *(undefined4 *)(param_1 + 0xc);
+  DAT_0043d3a8 = *(undefined4 *)(param_1 + 8);
+  iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_004242f0,
+                       &PTR_s_enable_004298a8_0xc_00424320);
+  if (iVar2 < 0) {
+    pcVar4 = "tpAppParentalControl.c:993";
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00424350,&PTR_s__00422714_0x28_00424380);
+    if (-1 < iVar2) {
+      *(undefined4 *)(param_1 + 0xc) = DAT_0043d3ac;
+      *(undefined4 *)(param_1 + 8) = DAT_0043d3a8;
+      *(undefined4 *)(param_1 + 4) = *(undefined4 *)PTR_DAT_0043b6f4;
+      DAT_0043d3a0 = *param_1;
+      FUN_00402db4("tpAppParentalControl.c:1017","maxDevNum: ----%d",*(undefined4 *)(param_1 + 0x10)
+                  );
+      FUN_00402db4("tpAppParentalControl.c:1018","enable: ----%d",*param_1);
+      FUN_00402db4("tpAppParentalControl.c:1019","startIndex: ----%d",*(undefined4 *)(param_1 + 8));
+      FUN_00402db4("tpAppParentalControl.c:1020","totalNum ----%d",*(undefined4 *)(param_1 + 4));
+      FUN_00402db4("tpAppParentalControl.c:1021","request: ----%d",*(undefined4 *)(param_1 + 0xc));
+      uVar3 = *(uint *)(param_1 + 0xc);
+      puVar7 = param_1;
+      for (uVar6 = 0; uVar6 < uVar3; uVar6 = uVar6 + 1) {
+        FUN_00402db4("tpAppParentalControl.c:1026","mac: ----%s",param_1 + uVar6 * 0x4c + 0x36);
+        FUN_00402db4("tpAppParentalControl.c:1027","enable: ----%d",puVar7[0x14]);
+        uVar3 = *(uint *)(param_1 + 0xc);
+        puVar7 = puVar7 + 0x4c;
+      }
+      uVar5 = 0;
+      goto LAB_0041aec0;
+    }
+    pcVar4 = "tpAppParentalControl.c:999";
+  }
+  uVar5 = 0xffffffff;
+  FUN_00402db4(pcVar4,"parental_control get info error");
+LAB_0041aec0:
+  FUN_00409924(iVar1);
+  return uVar5;
+}
+
+
+/* ===== FUN_0041af3c @ 0x41af3c hits=[uci] ===== */
+
+undefined4 FUN_0041af3c(undefined1 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  FUN_00402db4("tpAppParentalControl.c:1047","1");
+  FUN_00402db4("tpAppParentalControl.c:1050","2");
+  iVar1 = FUN_00409840("luci.controller.admin.parental_control");
+  FUN_00402db4("tpAppParentalControl.c:1052","3");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppParentalControl.c:1055","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_004243a0,
+                         &PTR_s_enable_004298a8_0xc_004243e0);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      DAT_0043d3a0 = *param_1;
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041b118 @ 0x41b118 hits=[uci] ===== */
+
+undefined4 FUN_0041b118(undefined1 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.parental_control");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppParentalControl.c:1108","lua_open");
+  }
+  else {
+    FUN_00402db4("tpAppParentalControl.c:1112","update device");
+    FUN_00402db4("tpAppParentalControl.c:1113","device enable: %d",*param_1);
+    FUN_00402db4("tpAppParentalControl.c:1114","device name: %s",param_1 + 1);
+    FUN_00402db4("tpAppParentalControl.c:1115","device mac: %s",param_1 + 0x22);
+    FUN_00402db4("tpAppParentalControl.c:1116","device time: %s",param_1 + 0x34);
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00424470,0);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041b4cc @ 0x41b4cc hits=[uci] ===== */
+
+undefined4 FUN_0041b4cc(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.parental_control");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppParentalControl.c:1383","lua_open");
+  }
+  else {
+    FUN_00402db4("tpAppParentalControl.c:1387","delete device");
+    FUN_00402db4("tpAppParentalControl.c:1388","device mac: %s",param_1);
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00424720,0);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041c450 @ 0x41c450 hits=[uci] ===== */
+
+undefined4 FUN_0041c450(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.smart_network");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppParentalControl.c:1951","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"smart_network_dispatch",param_1,&PTR_DAT_00425450,
+                         &PTR_s_filter_website_file_ver_00425490);
+    uVar3 = 0xffffffff;
+    if (-1 < iVar2) {
+      uVar3 = 0;
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041c4f0 @ 0x41c4f0 hits=[lan, uci] ===== */
+
+undefined4 FUN_0041c4f0(undefined1 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.wireless");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppWireless.c:276","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"wireless_dispatch",param_1,&PTR_DAT_004254e0,
+                         &PTR_s_hardSwitchEn_00425510);
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppWireless.c:282","tpApp_get_wlan_cfg error");
+    }
+    else {
+      FUN_00402db4("tpAppWireless.c:286","hardSwitchEn: %d",*param_1);
+      FUN_00402db4("tpAppWireless.c:288","enable 2g: %d",param_1[0xa8]);
+      FUN_00402db4("tpAppWireless.c:290","enable 5g: %d",param_1[0x214]);
+      FUN_00402db4("tpAppWireless.c:293","securityMode 2g: %s",param_1 + 0xb0);
+      uVar3 = 0;
+      FUN_00402db4("tpAppWireless.c:295","securityMode 5g: %s",param_1 + 0x21c);
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041c620 @ 0x41c620 hits=[lan, uci] ===== */
+
+undefined4 FUN_0041c620(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.wireless");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppWireless.c:312","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"wireless_dispatch",param_1,&PTR_DAT_00425590,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppWireless.c:318","tpApp_set_wlan_cfg error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041c6d0 @ 0x41c6d0 hits=[lan, uci] ===== */
+
+undefined4 FUN_0041c6d0(undefined1 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  char *pcVar3;
+  char *pcVar4;
+  undefined4 uVar5;
+  char local_20 [20];
+  
+  iVar1 = FUN_00409840("luci.controller.admin.wireless");
+  if (iVar1 == 0) {
+    FUN_00402db4("tpAppWireless.c:337","lua_open");
+    return 0xffffffff;
+  }
+  iVar2 = FUN_00409de0(iVar1,"wireless_dispatch",param_1,&PTR_DAT_004256f0,&PTR_s_access_00425720);
+  if (iVar2 < 0) {
+    pcVar3 = "tpAppWireless.c:343";
+    pcVar4 = "tpApp_get_wlan_cfg error";
+  }
+  else {
+    FUN_00402db4("tpAppWireless.c:347","enableGuestNetwork: %d",*param_1);
+    FUN_00402db4("tpAppWireless.c:349","enable 2g: %d",param_1[0x120]);
+    FUN_00402db4("tpAppWireless.c:351","enable 5g: %d",param_1[0x28c]);
+    FUN_00402db4("tpAppWireless.c:354","securityMode 2g: %s",param_1 + 0x128);
+    FUN_00402db4("tpAppWireless.c:356","securityMode 5g: %s",param_1 + 0x294);
+    memset(param_1 + 2,0xff,0x80);
+    local_20[0] = '\0';
+    local_20[1] = '\0';
+    local_20[2] = '\0';
+    local_20[3] = '\0';
+    local_20[4] = '\0';
+    local_20[5] = '\0';
+    local_20[6] = '\0';
+    local_20[7] = '\0';
+    local_20[8] = '\0';
+    local_20[9] = '\0';
+    iVar2 = FUN_0041a720(local_20);
+    if (iVar2 == 0) {
+      iVar2 = strncmp(local_20,"AP",2);
+      if (iVar2 == 0) {
+        param_1[1] = 1;
+      }
+      else {
+        param_1[1] = 0;
+      }
+      uVar5 = 0;
+      FUN_00402db4("tpAppWireless.c:380","isGuestAccessForbidden: %d",param_1[1]);
+      goto LAB_0041c808;
+    }
+    pcVar3 = "tpAppWireless.c:366";
+    pcVar4 = "tpApp_sysinfo_mode_get error";
+  }
+  uVar5 = 0xffffffff;
+  FUN_00402db4(pcVar3,pcVar4);
+LAB_0041c808:
+  FUN_00409924(iVar1);
+  return uVar5;
+}
+
+
+/* ===== FUN_0041c87c @ 0x41c87c hits=[lan, uci] ===== */
+
+undefined4 FUN_0041c87c(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.wireless");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppWireless.c:397","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"wireless_dispatch",param_1,&PTR_DAT_00425750,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppWireless.c:403","tpApp_set_wlan_cfg error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041cab0 @ 0x41cab0 hits=[uci] ===== */
+
+undefined4 FUN_0041cab0(undefined4 *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined4 uVar4;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.access_control");
+  if (iVar1 == 0) {
+    FUN_00402db4("tpAppAccessControl.c:232","lua_open");
+    return 0xffffffff;
+  }
+  FUN_00402db4("tpAppAccessControl.c:236","access_control get gAccessControl");
+  FUN_00402db4("tpAppAccessControl.c:237","pClientList->clientNum : %d",param_1[3]);
+  FUN_00402db4("tpAppAccessControl.c:238","pClientList->startIndex : %d",param_1[2]);
+  DAT_0043dd40 = param_1[3];
+  DAT_0043dd3c = param_1[2];
+  iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_004258e0,&PTR_s__00422714_0x28_00425910);
+  if (iVar2 < 0) {
+    pcVar3 = "tpAppAccessControl.c:245";
+  }
+  else {
+    param_1[3] = DAT_0043dd40;
+    param_1[2] = DAT_0043dd3c;
+    param_1[1] = DAT_0043dd38;
+    FUN_00409924(iVar1);
+    iVar1 = FUN_00409840("luci.controller.admin.access_control");
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00425930,&PTR_s_max_client_00425960);
+    if (-1 < iVar2) {
+      FUN_00402db4("tpAppAccessControl.c:262","after pClientList->clientNum : %d",param_1[3]);
+      FUN_00402db4("tpAppAccessControl.c:263","after pClientList->startIndex : %d",param_1[2]);
+      FUN_00402db4("tpAppAccessControl.c:264","after pClientList->totalNum : %d",param_1[1]);
+      FUN_00402db4("tpAppAccessControl.c:265","after pClientList->maxBlockClient : %d",*param_1);
+      uVar4 = 0;
+      FUN_00402db4("tpAppAccessControl.c:266","maxBlockClient ----%d",*param_1);
+      goto LAB_0041cc44;
+    }
+    pcVar3 = "tpAppAccessControl.c:258";
+  }
+  uVar4 = 0xffffffff;
+  FUN_00402db4(pcVar3,"parental_control get info error");
+LAB_0041cc44:
+  FUN_00409924(iVar1);
+  return uVar4;
+}
+
+
+/* ===== FUN_0041cd78 @ 0x41cd78 hits=[uci] ===== */
+
+undefined4 FUN_0041cd78(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.access_control");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppAccessControl.c:315","lua_open");
+  }
+  else {
+    FUN_00402db4("tpAppAccessControl.c:319",
+                 "################tp_App_access_control_delete_black_list##################");
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_004259c0,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppAccessControl.c:322","parental_control get info error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041cef0 @ 0x41cef0 hits=[uci] ===== */
+
+undefined4 FUN_0041cef0(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  uVar3 = 0xffffffff;
+  iVar1 = FUN_00409840("luci.controller.admin.timesetting");
+  if (iVar1 != 0) {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00425a80,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppTimeSetting.c:129","Led control get info error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041e544 @ 0x41e544 hits=[uci] ===== */
+
+undefined4 FUN_0041e544(char *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  char *__src;
+  undefined4 uVar3;
+  char local_28 [4];
+  int local_24;
+  int local_20;
+  char local_1c [16];
+  
+  local_28[0] = '\0';
+  local_28[1] = '\0';
+  local_28[2] = '\0';
+  local_28[3] = '\0';
+  local_24 = 0;
+  local_20 = 0;
+  local_1c[0] = '\0';
+  local_1c[1] = '\0';
+  local_1c[2] = '\0';
+  local_1c[3] = '\0';
+  local_1c[4] = '\0';
+  local_1c[5] = '\0';
+  local_1c[6] = '\0';
+  local_1c[7] = '\0';
+  local_1c[8] = '\0';
+  local_1c[9] = '\0';
+  local_1c[10] = '\0';
+  local_1c[0xb] = '\0';
+  iVar1 = FUN_00409840("luci.controller.admin.smart_network");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppQoSSettings.c:161","lua_open");
+  }
+  else {
+    if (*param_1 == '\x01') {
+      __src = "on";
+    }
+    else {
+      __src = "off";
+    }
+    strcpy(local_28,__src);
+    local_24 = *(int *)(param_1 + 4);
+    if (local_24 < 0) {
+      local_24 = local_24 + 0x3ff;
+    }
+    local_24 = local_24 >> 10;
+    local_20 = *(int *)(param_1 + 8);
+    if (local_20 < 0) {
+      local_20 = local_20 + 0x3ff;
+    }
+    local_20 = local_20 >> 10;
+    strcpy(local_1c,"mbps");
+    uVar3 = 0;
+    strcpy(local_1c + 5,"mbps");
+    iVar2 = FUN_00409de0(iVar1,"smart_network_dispatch",local_28,&PTR_DAT_00425c40,0);
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppQoSSettings.c:175","set qos v2 error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041e680 @ 0x41e680 hits=[system, uci] ===== */
+
+undefined4 FUN_0041e680(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.usbmodem");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppUsbModem.c:86","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00425cc0,&PTR_s_usbStatus_00425cf0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppUsbModem.c:91","get system infomation failed");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041e7e8 @ 0x41e7e8 hits=[system, uci] ===== */
+
+undefined4 FUN_0041e7e8(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.usbmodem");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppUsbModem.c:151","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00425ee0,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppUsbModem.c:156","get system infomation failed");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041ea08 @ 0x41ea08 hits=[cloud, firmware] ===== */
+
+undefined4 FUN_0041ea08(void)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.firmware");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppCloud.c:96","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",0,&PTR_DAT_00426000,0);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppCloud.c:101","error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041ec24 @ 0x41ec24 hits=[cloud, uci] ===== */
+
+undefined4 FUN_0041ec24(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.cloud_account");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppCloud.c:222","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_00426110,&DAT_00426150);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppCloud.c:227","error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041f06c @ 0x41f06c hits=[cloud, uci] ===== */
+
+undefined4 FUN_0041f06c(undefined4 param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  iVar1 = FUN_00409840("luci.controller.admin.cloud_account");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppCloud.c:562","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",param_1,&PTR_DAT_004262b0,&PTR_s_method_00426310);
+    uVar3 = 0;
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppCloud.c:567","error");
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
+/* ===== FUN_0041f334 @ 0x41f334 hits=[uci] ===== */
+
+undefined4 FUN_0041f334(int param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  char local_28 [24];
+  
+  local_28[0] = '\0';
+  local_28[1] = '\0';
+  local_28[2] = '\0';
+  local_28[3] = '\0';
+  local_28[4] = '\0';
+  local_28[5] = '\0';
+  local_28[6] = '\0';
+  local_28[7] = '\0';
+  local_28[8] = '\0';
+  local_28[9] = '\0';
+  local_28[10] = '\0';
+  local_28[0xb] = '\0';
+  local_28[0xc] = '\0';
+  local_28[0xd] = '\0';
+  local_28[0xe] = '\0';
+  local_28[0xf] = '\0';
+  local_28[0x10] = '\0';
+  local_28[0x11] = '\0';
+  local_28[0x12] = '\0';
+  local_28[0x13] = '\0';
+  local_28[0x14] = '\0';
+  local_28[0x15] = '\0';
+  local_28[0x16] = '\0';
+  local_28[0x17] = '\0';
+  iVar1 = FUN_00409840("luci.controller.admin.ledpm");
+  if (iVar1 == 0) {
+    uVar3 = 0xffffffff;
+    FUN_00402db4("tpAppLed.c:174","lua_open");
+  }
+  else {
+    iVar2 = FUN_00409de0(iVar1,"dispatch",local_28,&PTR_DAT_00426410,
+                         &PTR_s_enable_004298a8_0xc_00426440);
+    if (iVar2 < 0) {
+      uVar3 = 0xffffffff;
+      FUN_00402db4("tpAppLed.c:180","get_ledpm  error");
+    }
+    else {
+      sscanf(local_28 + 4,"%u:%u",(uint *)(param_1 + 0x10),(uint *)(param_1 + 0x14));
+      uVar3 = 0;
+      sscanf(local_28 + 0xc,"%u:%u",(uint *)(param_1 + 0x18),(uint *)(param_1 + 0x1c));
+      *(undefined4 *)(param_1 + 8) = 1;
+      iVar2 = strncmp(local_28,"on",2);
+      *(uint *)(param_1 + 0xc) = (uint)(iVar2 == 0);
+      FUN_00402db4("tpAppLed.c:207","sleeperEnable:%u, enable:%u, start(%u:%u), end(%u:%u)",
+                   (uint)(iVar2 == 0),*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 0x10),
+                   *(undefined4 *)(param_1 + 0x14),*(undefined4 *)(param_1 + 0x18),
+                   *(undefined4 *)(param_1 + 0x1c));
+    }
+    FUN_00409924(iVar1);
+  }
+  return uVar3;
+}
+
+
