@@ -1,0 +1,774 @@
+CALLER FUN_00403164 @ 0x403164 calls [0x00401e50]
+
+uint FUN_00403164(int param_1,uint param_2,char *param_3,char *param_4,int param_5)
+
+{
+  int iVar1;
+  __pid_t __pid;
+  ssize_t sVar2;
+  int *piVar3;
+  uint uVar4;
+  int *local_a0;
+  int local_9c;
+  int local_98;
+  char *local_94;
+  int local_90 [30];
+  
+  iVar1 = pipe(&local_9c);
+  if (iVar1 < 0) {
+    perror("pipe");
+    return 0xffffffff;
+  }
+  __pid = fork();
+  if (0 < __pid) {
+    uVar4 = 0;
+    close(local_98);
+    do {
+      while (sVar2 = read(local_9c,(void *)(param_1 + uVar4),param_2 - uVar4), sVar2 < 1) {
+        if (sVar2 == 0) goto LAB_004031ec;
+        piVar3 = __errno_location();
+        if (*piVar3 != 4) {
+          return 0xffffffff;
+        }
+      }
+      uVar4 = uVar4 + sVar2;
+    } while (uVar4 < param_2);
+LAB_004031ec:
+    waitpid(__pid,(int *)0x0,0);
+    close(local_9c);
+    return uVar4;
+  }
+  if (__pid == 0) {
+    memset(&local_94,0,0x78);
+    close(local_9c);
+    close(0);
+    close(1);
+    iVar1 = dup2(local_98,1);
+    if (-1 < iVar1) {
+      if (param_4 == (char *)0x0) {
+        local_90[0] = 0;
+        local_94 = param_3;
+      }
+      else {
+        piVar3 = local_90;
+        iVar1 = 1;
+        local_a0 = &param_5;
+        while( true ) {
+          if ((*local_a0 == 0) || (iVar1 == 0x1e)) break;
+          *piVar3 = *local_a0;
+          iVar1 = iVar1 + 1;
+          piVar3 = piVar3 + 1;
+          local_a0 = local_a0 + 1;
+        }
+        local_94 = param_4;
+        if (iVar1 == 0x1e) goto LAB_0040331c;
+        local_90[iVar1 + -1] = 0;
+      }
+      execv(param_3,&local_94);
+      close(local_98);
+      iVar1 = 0;
+      goto LAB_0040330c;
+    }
+    perror("dup2");
+LAB_0040331c:
+    close(local_98);
+  }
+  iVar1 = -1;
+LAB_0040330c:
+                    /* WARNING: Subroutine does not return */
+  exit(iVar1);
+}
+
+
+CALLER FUN_0040af10 @ 0x40af10 calls [0x00401d00]
+
+void FUN_0040af10(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined4 local_res4;
+  undefined4 local_res8;
+  undefined4 local_resc;
+  char acStack_10c [264];
+  
+  local_res4 = param_2;
+  local_res8 = param_3;
+  local_resc = param_4;
+  vsprintf(acStack_10c,param_1,&local_res4);
+  printf("[%s():%d] cmd: %s \r\n\n","tddp_execCmd",0x43,acStack_10c);
+  system(acStack_10c);
+  return;
+}
+
+
+CALLER FUN_0040b080 @ 0x40b080 calls [0x0040af10, 0x0040af68]
+
+void FUN_0040b080(int param_1,int param_2)
+
+{
+  size_t sVar1;
+  int iVar2;
+  byte local_138;
+  byte local_137;
+  byte local_136;
+  byte local_135;
+  byte local_134;
+  byte local_133;
+  char acStack_12c [264];
+  
+  memset(acStack_12c,0,0x100);
+  memcpy(&local_138,(void *)(param_1 + 8),0xc);
+  snprintf(acStack_12c,0x100,"MAC:%02X-%02X-%02X-%02X-%02X-%02X",(uint)local_138,(uint)local_137,
+           (uint)local_136,(uint)local_135,(uint)local_134,(uint)local_133);
+  sVar1 = strlen(acStack_12c);
+  iVar2 = FUN_0040af68("/tmp/mac-tmp",&DAT_00422548,acStack_12c,sVar1);
+  if ((iVar2 == -1) ||
+     (iVar2 = FUN_0040af10("nvrammanager -w /tmp/mac-tmp -p default-mac"), iVar2 == -1)) {
+    *(undefined1 *)(param_2 + 5) = 2;
+  }
+  else {
+    FUN_0040af10("tddp_hook_setmac %02X:%02X:%02X:%02X:%02X:%02X",(uint)local_138,(uint)local_137,
+                 (uint)local_136,(uint)local_135,(uint)local_134,(uint)local_133);
+  }
+  *(undefined1 *)(param_2 + 6) = 0;
+  *(undefined1 *)(param_2 + 7) = 0;
+  *(undefined1 *)(param_2 + 4) = 2;
+  return;
+}
+
+
+CALLER FUN_0040b1c4 @ 0x40b1c4 calls [0x0040af10]
+
+undefined4 FUN_0040b1c4(int param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  void *__dest;
+  ulong local_20;
+  char acStack_1c [12];
+  
+  *(undefined1 *)(param_2 + 2) = 10;
+  *(undefined1 *)(param_2 + 4) = 2;
+  iVar1 = FUN_0040af10("getfirm PRODUCT_ID > /tmp/productid-tmp");
+  if (iVar1 == -1) {
+    *(undefined1 *)(param_2 + 6) = 0;
+    *(undefined1 *)(param_2 + 7) = 0;
+    *(undefined1 *)(param_2 + 5) = 3;
+    uVar2 = FUN_0040b460(0xffffffff,"get product id failed");
+  }
+  else {
+    __dest = (void *)(param_2 + -8);
+    if (*(char *)(param_1 + 1) != '\x01') {
+      __dest = (void *)(param_2 + 8);
+    }
+    snprintf(acStack_1c,0xb,"0x00000000");
+    printf("[%s():%d] product id is: %s\n\n","tddp_cmd_getProdId",0x113,acStack_1c);
+    local_20 = strtoul(acStack_1c,(char **)0x0,0x10);
+    printf("[%s():%d] product id is: %08x\n\n","tddp_cmd_getProdId",0x116,local_20);
+    memcpy(__dest,&local_20,4);
+    *(undefined1 *)(param_2 + 5) = 0;
+    *(undefined1 *)(param_2 + 7) = 4;
+    uVar2 = 0;
+    *(undefined1 *)(param_2 + 6) = 0;
+  }
+  return uVar2;
+}
+
+
+CALLER FUN_0040b2d8 @ 0x40b2d8 calls [0x0040af10, 0x0040af68]
+
+undefined4 FUN_0040b2d8(int param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  uchar local_18;
+  uchar local_17;
+  uchar local_16;
+  uchar local_15;
+  uchar local_14;
+  uchar local_13;
+  uchar local_12;
+  uchar local_11;
+  
+  *(undefined1 *)(param_2 + 6) = 0;
+  *(undefined1 *)(param_2 + 7) = 0;
+  *(undefined1 *)(param_2 + 4) = 2;
+  memcpy(&local_18,(void *)(param_1 + 8),8);
+  printf("[%s():%d] new pin is %c%c%c%c%c%c%c%c\n\n","tddp_cmd_setPin",0x1b6,local_18,local_17,
+         local_16,local_15,local_14,local_13,local_12,local_11);
+  iVar1 = FUN_0040af68("/tmp/pin-tmp",&DAT_00422548,&local_18,8);
+  if (iVar1 == -1) {
+    printf("[%s():%d] write ping failed\n","tddp_cmd_setPin",0x1ba);
+  }
+  else {
+    iVar1 = FUN_0040af10("nvrammanager -w /tmp/pin-tmp -p pin");
+    if (iVar1 != -1) {
+      *(undefined1 *)(param_2 + 5) = 0;
+      return 0;
+    }
+    printf("[%s():%d]  %d\n","tddp_cmd_setPin",0x1bf,1);
+  }
+  *(undefined1 *)(param_2 + 5) = 3;
+  uVar2 = FUN_0040b460(0xffffffff,"get product id failed");
+  return uVar2;
+}
+
+
+CALLER FUN_0040b4f0 @ 0x40b4f0 calls [0x0040af10]
+
+void FUN_0040b4f0(int param_1,int param_2)
+
+{
+  undefined1 uVar1;
+  char *__format;
+  undefined4 uVar2;
+  
+  printf("[%s():%d]  %d\n","specialCmdOpt",0x47,(uint)*(byte *)(param_1 + 3));
+  switch(*(char *)(param_1 + 3) + -6) {
+  case '\0':
+    printf("[%s():%d] TDDPv1: receive CMD_CONFIG_MAC\n\n","specialCmdOpt",0x54);
+    FUN_0040b080(param_1,param_2);
+    return;
+  case '\x01':
+    __format = "[%s():%d] TDDPv1: receive CMD_CANCEL_TEST\n\n";
+    uVar2 = 99;
+    break;
+  default:
+    printf("[%s():%d] TDDPv1: receive unknown type: %d\n\n","specialCmdOpt",0x76,
+           (uint)*(byte *)(param_1 + 2));
+    *(undefined1 *)(param_2 + 2) = *(undefined1 *)(param_1 + 2);
+    uVar1 = 2;
+    *(undefined1 *)(param_2 + 5) = 2;
+    goto LAB_0040b568;
+  case '\x04':
+    printf("[%s():%d] TDDPv1: receive CMD_GET_PROD_ID\n\n","specialCmdOpt",0x59);
+    FUN_0040b1c4(param_1,param_2);
+    return;
+  case '\x06':
+    printf("[%s():%d] TDDPv1: receive CMD_SYS_INIT\n\n","specialCmdOpt",0x4b);
+    *(undefined1 *)(param_2 + 5) = 0;
+    *(undefined1 *)(param_2 + 2) = 4;
+    uVar1 = 1;
+    goto LAB_0040b568;
+  case '\a':
+    printf("[%s():%d] TDDPv1: receive CMD_CONFIG_PIN\n\n","specialCmdOpt",0x5e);
+    FUN_0040b2d8(param_1,param_2);
+    return;
+  case '\v':
+    FUN_0040af10("nvrammanager -e -p radio-bk");
+    FUN_0040af10("nvrammanager -e -p radio_bk");
+    FUN_0040af10("nvrammanager -e -p radio");
+    __format = "[%s():%d] TDDPv1: receive CMD_ERASE_WLAN_CAL_DATA\n\n";
+    uVar2 = 0x6e;
+  }
+  printf(__format,"specialCmdOpt",uVar2);
+  uVar1 = 2;
+  *(undefined1 *)(param_2 + 5) = 0;
+LAB_0040b568:
+  *(undefined1 *)(param_2 + 4) = uVar1;
+  *(undefined1 *)(param_2 + 6) = 0;
+  *(undefined1 *)(param_2 + 7) = 0;
+  return;
+}
+
+
+CALLER FUN_0040c854 @ 0x40c854 calls [0x0040bf98]
+
+undefined4 FUN_0040c854(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = *(int *)(param_1 + 8);
+  if (0 < iVar1) {
+    if (iVar1 < 3) {
+      FUN_00402db4("tmpdServer.c:993","ENTER ASSOC CENTER");
+      uVar2 = FUN_0040bf98(param_1);
+      return uVar2;
+    }
+    if (iVar1 == 3) {
+      FUN_00402db4("tmpdServer.c:997","ENTER DATA CENTER");
+      uVar2 = FUN_0040c5b4(param_1,param_2);
+      return uVar2;
+    }
+  }
+  return 0;
+}
+
+
+CALLER FUN_0040d408 @ 0x40d408 calls [0x0040d040]
+
+void FUN_0040d408(void)
+
+{
+  do {
+    FUN_0040d040();
+    sleep(2);
+  } while( true );
+}
+
+
+CALLER FUN_0040d4fc @ 0x40d4fc calls [0x00401d00]
+
+undefined4 FUN_0040d4fc(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  tm *ptVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  long lVar9;
+  int iVar10;
+  undefined4 uVar11;
+  char *pcVar12;
+  undefined8 uVar13;
+  time_t local_f20;
+  char local_f1c [24];
+  int local_f04;
+  char acStack_f00 [64];
+  char acStack_ec0 [64];
+  undefined1 auStack_e80 [740];
+  undefined1 auStack_b9c [9];
+  undefined1 local_b93;
+  undefined1 local_b92;
+  undefined1 auStack_b90 [156];
+  char local_af4 [572];
+  undefined1 auStack_8b8 [5];
+  undefined1 local_8b3;
+  undefined1 auStack_8b0 [20];
+  undefined1 local_89c;
+  char acStack_89b [19];
+  in_addr_t local_888;
+  in_addr_t local_884;
+  in_addr_t local_880;
+  in_addr_t local_87c;
+  in_addr_t local_878;
+  char acStack_874 [256];
+  char acStack_774 [256];
+  char acStack_674 [256];
+  char acStack_574 [256];
+  undefined1 local_474;
+  char acStack_473 [259];
+  in_addr_t local_370;
+  in_addr_t local_36c;
+  in_addr_t local_368;
+  in_addr_t local_364;
+  in_addr_t local_360;
+  char acStack_35c [256];
+  char acStack_25c [256];
+  undefined1 local_15c;
+  char acStack_15b [259];
+  in_addr_t local_58;
+  in_addr_t local_54;
+  in_addr_t local_50;
+  in_addr_t local_4c;
+  in_addr_t local_48;
+  int local_40;
+  int local_3c;
+  int local_38;
+  int local_34;
+  int local_30;
+  
+  uVar11 = 0xffffffff;
+  memset(&local_f04,0,0x84);
+  local_f20 = 0;
+  local_f1c[0] = '\0';
+  local_f1c[1] = '\0';
+  local_f1c[2] = '\0';
+  local_f1c[3] = '\0';
+  local_f1c[4] = '\0';
+  local_f1c[5] = '\0';
+  local_f1c[6] = '\0';
+  local_f1c[7] = '\0';
+  local_f1c[8] = '\0';
+  local_f1c[9] = '\0';
+  local_f1c[10] = '\0';
+  local_f1c[0xb] = '\0';
+  local_f1c[0xc] = '\0';
+  local_f1c[0xd] = '\0';
+  local_f1c[0xe] = '\0';
+  local_f1c[0xf] = '\0';
+  local_f1c[0x10] = '\0';
+  local_f1c[0x11] = '\0';
+  local_f1c[0x12] = '\0';
+  local_f1c[0x13] = '\0';
+  local_f1c[0x14] = 0;
+  iVar1 = thunk_FUN_00419e80(auStack_8b8);
+  if (iVar1 == -1) goto LAB_0040deec;
+  iVar1 = FUN_004195f8(auStack_b9c);
+  if ((iVar1 == -1) || (memcpy(auStack_e80,auStack_b9c,0x2e4), param_1 == 0)) goto LAB_0040deec;
+  local_3c = FUN_00405134(*(int *)(param_1 + 4) + 8,*(int *)(param_1 + 0xc) + -8);
+  if (local_3c == 0) {
+    FUN_00402db4("tpApp.c:10062","invalid json input");
+    goto LAB_0040deec;
+  }
+  uVar11 = FUN_00405178(local_3c);
+  FUN_00402db4("tpApp.c:10071","inputJSONStr is %s",uVar11);
+  DAT_0043bf90 = 3;
+  local_38 = FUN_004051d8(local_3c,"function_list");
+  if (local_38 != 0) {
+    local_34 = FUN_00405190(local_38);
+    local_40 = 0;
+LAB_0040d7fc:
+    if (local_34 <= local_40) goto LAB_0040ded4;
+    uVar11 = FUN_004051b0(local_38,local_40);
+    uVar2 = FUN_004051d8(uVar11,&DAT_00422020);
+    iVar1 = FUN_004051d8(uVar11,"function");
+    iVar1 = strcmp(*(char **)(iVar1 + 0x10),"timezone");
+    if (iVar1 == 0) {
+      iVar1 = FUN_004051d8(uVar2,"timezone");
+      iVar3 = FUN_004051d8(uVar2,&DAT_00426550);
+      if ((iVar1 != 0) && (*(int *)(iVar1 + 0xc) == 3)) {
+        local_f04 = *(int *)(iVar1 + 0x14) + 0x2d0;
+      }
+      if (iVar3 != 0) {
+        if (*(int *)(iVar3 + 0xc) == 3) {
+          if (iVar1 == 0) {
+            uVar13 = *(undefined8 *)(iVar3 + 0x18);
+          }
+          else {
+            uVar13 = __floatsidf(*(int *)(iVar1 + 0x14) * 0x3c);
+            uVar13 = __adddf3((int)((ulonglong)uVar13 >> 0x20),(int)uVar13,
+                              *(undefined4 *)(iVar3 + 0x18),*(undefined4 *)(iVar3 + 0x1c));
+          }
+          local_f20 = __fixdfsi((int)((ulonglong)uVar13 >> 0x20),(int)uVar13);
+        }
+        else if (*(int *)(iVar3 + 0xc) == 4) {
+          snprintf(local_f1c,0x15,"%s",*(char **)(iVar3 + 0x10));
+          if (iVar1 == 0) {
+            local_f20 = atol(local_f1c);
+          }
+          else {
+            lVar9 = atol(local_f1c);
+            local_f20 = lVar9 + *(int *)(iVar1 + 0x14) * 0x3c;
+          }
+          FUN_00402db4("tpApp.c:10136","===>[%s, %ld]\n",local_f1c,local_f20);
+        }
+      }
+      ptVar4 = gmtime(&local_f20);
+      sprintf(acStack_f00,"%02d/%02d/%d",ptVar4->tm_mon + 1,ptVar4->tm_mday,ptVar4->tm_year + 0x76c)
+      ;
+      sprintf(acStack_ec0,"%02d:%02d:%02d",ptVar4->tm_hour,ptVar4->tm_min,ptVar4->tm_sec);
+      FUN_00402db4("tpApp.c:10143","===>[%s, %s]\n",acStack_f00,acStack_ec0);
+      FUN_0041cef0(&local_f04);
+    }
+    iVar1 = FUN_004051d8(uVar11,"function");
+    iVar1 = strcmp(*(char **)(iVar1 + 0x10),"wan");
+    if (iVar1 != 0) {
+LAB_0040d7cc:
+      iVar1 = FUN_004051d8(uVar11,"function");
+      iVar1 = strcmp(*(char **)(iVar1 + 0x10),"wireless");
+      if (iVar1 == 0) {
+        iVar1 = FUN_004051d8(uVar2,"enableSmartConnect");
+        if (iVar1 == 0) {
+          local_b92 = 0;
+        }
+        else {
+          local_b92 = 1;
+          if (*(int *)(iVar1 + 0xc) == 1) {
+            local_b93 = 1;
+          }
+          else {
+            local_b93 = 0;
+          }
+        }
+        iVar1 = 0;
+        uVar11 = FUN_004051d8(uVar2,"wirelessInfoList");
+        local_30 = FUN_00405190(uVar11);
+LAB_0040d990:
+        if (local_30 <= iVar1) goto LAB_0040dac0;
+        iVar3 = FUN_004051b0(uVar11,iVar1);
+        if (iVar3 != 0) {
+          iVar5 = FUN_004051d8(iVar3,"ssid");
+          iVar6 = FUN_004051d8(iVar3,"connType");
+          iVar7 = FUN_004051d8(iVar3,"enable");
+          iVar8 = FUN_004051d8(iVar3,"password");
+          iVar3 = FUN_004051d8(iVar3,"securityMode");
+          if (iVar7 == 0) goto LAB_0040dab8;
+          if (iVar8 == 0) {
+            iVar1 = iVar1 + 1;
+            goto LAB_0040d990;
+          }
+          if (iVar5 == 0) {
+            iVar1 = iVar1 + 1;
+            goto LAB_0040d990;
+          }
+          if (iVar6 == 0) {
+            iVar1 = iVar1 + 1;
+            goto LAB_0040d990;
+          }
+          if (iVar3 == 0) goto LAB_0040dab8;
+          iVar10 = 0;
+          FUN_00402db4("tpApp.c:10433","----connType: %s\n",*(undefined4 *)(iVar6 + 0x10));
+          pcVar12 = *(char **)(iVar6 + 0x10);
+          iVar6 = strcmp(pcVar12,"2.4G");
+          if (iVar6 == 0) {
+            iVar6 = *(int *)(iVar7 + 0xc);
+          }
+          else {
+            iVar10 = 1;
+            iVar6 = strcmp(pcVar12,"5G");
+            if (iVar6 != 0) {
+              FUN_00402db4("tpApp.c:10455","bad connType: %s\n",pcVar12);
+              iVar1 = iVar1 + 1;
+              goto LAB_0040d990;
+            }
+            iVar6 = *(int *)(iVar7 + 0xc);
+          }
+          if (iVar6 == 1) {
+            iVar6 = iVar10 * 0x16c;
+            local_af4[iVar6] = '\x01';
+            iVar5 = FUN_004096f0(*(undefined4 *)(iVar5 + 0x10),auStack_b90 + iVar6);
+            if (0x20 < iVar5) {
+              iVar1 = iVar1 + 1;
+              goto LAB_0040d990;
+            }
+            auStack_b90[iVar5 + iVar6] = 0;
+            strncpy(local_af4 + iVar6 + 0x19,*(char **)(iVar8 + 0x10),0x40);
+            strncpy(local_af4 + iVar6 + 8,"wpa/wpa2",0x10);
+            iVar3 = strcmp(*(char **)(iVar3 + 0x10),"none");
+            pcVar12 = "none";
+            if (iVar3 != 0) {
+              pcVar12 = "wpa/wpa2";
+            }
+            strncpy(local_af4 + iVar6 + 8,pcVar12,0x10);
+            iVar3 = *(int *)(iVar7 + 0xc);
+          }
+          else {
+            iVar3 = *(int *)(iVar7 + 0xc);
+          }
+          if (iVar3 != 0) {
+            iVar1 = iVar1 + 1;
+            goto LAB_0040d990;
+          }
+          local_af4[iVar10 * 0x16c] = '\0';
+        }
+LAB_0040dab8:
+        iVar1 = iVar1 + 1;
+        goto LAB_0040d990;
+      }
+      goto LAB_0040d7f4;
+    }
+    iVar1 = FUN_004051d8(uVar2,"dial_mode");
+    if (iVar1 == 0) goto LAB_0040ded4;
+    iVar3 = strcmp(*(char **)(iVar1 + 0x10),"static_ip");
+    if (iVar3 == 0) {
+      iVar3 = FUN_004051d8(uVar2,"static_ip");
+      if (iVar3 != 0) {
+        iVar5 = FUN_004051d8(iVar3,"ip");
+        iVar6 = FUN_004051d8(iVar3,"subnet_mask");
+        iVar7 = FUN_004051d8(iVar3,"gateway");
+        iVar8 = FUN_004051d8(iVar3,"m_dns");
+        iVar3 = FUN_004051d8(iVar3,"s_dns");
+        if ((iVar5 == 0) || (iVar6 == 0)) goto LAB_0040d7f4;
+        iVar10 = local_40 + 1;
+        if (iVar7 != 0) {
+          if ((iVar8 != 0) && (iVar3 != 0)) {
+            local_8b3 = 1;
+            local_888 = inet_addr(*(char **)(iVar5 + 0x10));
+            local_884 = inet_addr(*(char **)(iVar6 + 0x10));
+            local_880 = inet_addr(*(char **)(iVar7 + 0x10));
+            local_87c = inet_addr(*(char **)(iVar8 + 0x10));
+            local_878 = inet_addr(*(char **)(iVar3 + 0x10));
+            if (local_878 == 0xffffffff) {
+              local_878 = 0;
+            }
+            goto LAB_0040d658;
+          }
+          goto LAB_0040d7f4;
+        }
+        goto LAB_0040d7f8;
+      }
+      goto LAB_0040ded4;
+    }
+LAB_0040d658:
+    iVar3 = strcmp(*(char **)(iVar1 + 0x10),"dynamic_ip");
+    if (iVar3 == 0) {
+      iVar3 = FUN_004051d8(uVar2,"dynamic_ip");
+      if (iVar3 == 0) goto LAB_0040ded4;
+      iVar5 = FUN_004051d8(iVar3,"is_mac_clone");
+      iVar3 = FUN_004051d8(iVar3,"cloned_mac");
+      if (iVar5 == 0) goto LAB_0040d7f4;
+      local_8b3 = 0;
+      local_89c = *(int *)(iVar5 + 0xc) == 1;
+      strncpy(acStack_89b,*(char **)(iVar3 + 0x10),0x11);
+      thunk_FUN_0041a154(auStack_8b0);
+    }
+    iVar3 = strcmp(*(char **)(iVar1 + 0x10),"pppoe");
+    if (iVar3 == 0) {
+      iVar3 = FUN_004051d8(uVar2,"pppoe");
+      if (iVar3 == 0) goto LAB_0040ded4;
+      iVar5 = FUN_004051d8(iVar3,"username");
+      iVar3 = FUN_004051d8(iVar3,"password");
+      if ((iVar5 == 0) || (iVar3 == 0)) goto LAB_0040d7f4;
+      local_8b3 = 2;
+      strncpy(acStack_874,*(char **)(iVar5 + 0x10),0xff);
+      strncpy(acStack_774,*(char **)(iVar3 + 0x10),0xff);
+    }
+    iVar3 = strcmp(*(char **)(iVar1 + 0x10),"pptp");
+    if (iVar3 != 0) goto LAB_0040d6a4;
+    iVar3 = FUN_004051d8(uVar2,&DAT_00426640);
+    if (iVar3 == 0) goto LAB_0040ded4;
+    iVar5 = FUN_004051d8(iVar3,"username");
+    iVar6 = FUN_004051d8(iVar3,"password");
+    iVar7 = FUN_004051d8(iVar3,"vpn_server");
+    iVar8 = FUN_004051d8(iVar3,&DAT_00426654);
+    iVar3 = FUN_004051d8(iVar3,"second_connection");
+    if ((iVar5 != 0) && (iVar6 != 0)) {
+      iVar10 = local_40 + 1;
+      if (iVar7 == 0) goto LAB_0040d7f8;
+      if (iVar8 == 0) goto LAB_0040d7f4;
+      iVar10 = strcmp(*(char **)(iVar8 + 0x10),"dynamic");
+      if (iVar10 == 0) {
+        local_15c = 0;
+      }
+      else if (iVar3 == 0) goto LAB_0040d7f4;
+      local_8b3 = 4;
+      strncpy(acStack_35c,*(char **)(iVar5 + 0x10),0xff);
+      strncpy(acStack_25c,*(char **)(iVar6 + 0x10),0xff);
+      strncpy(acStack_15b,*(char **)(iVar7 + 0x10),0xff);
+      iVar5 = strcmp(*(char **)(iVar8 + 0x10),"static");
+      if (iVar5 == 0) {
+        iVar5 = FUN_004051d8(iVar3,"ip");
+        iVar6 = FUN_004051d8(iVar3,"subnet_mask");
+        iVar7 = FUN_004051d8(iVar3,"gateway");
+        iVar8 = FUN_004051d8(iVar3,"m_dns");
+        iVar3 = FUN_004051d8(iVar3,"s_dns");
+        if ((iVar5 != 0) && (iVar6 != 0)) {
+          iVar10 = local_40 + 1;
+          if (iVar7 == 0) goto LAB_0040d7f8;
+          if ((iVar8 != 0) && (iVar3 != 0)) {
+            local_15c = 1;
+            local_58 = inet_addr(*(char **)(iVar5 + 0x10));
+            local_54 = inet_addr(*(char **)(iVar6 + 0x10));
+            local_50 = inet_addr(*(char **)(iVar7 + 0x10));
+            local_4c = inet_addr(*(char **)(iVar8 + 0x10));
+            local_48 = inet_addr(*(char **)(iVar3 + 0x10));
+            goto LAB_0040d6a4;
+          }
+        }
+      }
+      else {
+LAB_0040d6a4:
+        iVar1 = strcmp(*(char **)(iVar1 + 0x10),"l2tp");
+        if (iVar1 != 0) goto LAB_0040d7b8;
+        iVar1 = FUN_004051d8(uVar2,&DAT_00426680);
+        if (iVar1 == 0) goto LAB_0040ded4;
+        iVar3 = FUN_004051d8(iVar1,"username");
+        iVar5 = FUN_004051d8(iVar1,"password");
+        iVar6 = FUN_004051d8(iVar1,"vpn_server");
+        iVar7 = FUN_004051d8(iVar1,&DAT_00426654);
+        iVar1 = FUN_004051d8(iVar1,"second_connection");
+        if ((iVar3 != 0) && (iVar5 != 0)) {
+          iVar10 = local_40 + 1;
+          if (iVar6 == 0) goto LAB_0040d7f8;
+          if (iVar7 != 0) {
+            iVar8 = strcmp(*(char **)(iVar7 + 0x10),"dynamic");
+            if (iVar8 == 0) {
+              local_474 = 0;
+              pcVar12 = *(char **)(iVar3 + 0x10);
+            }
+            else {
+              if (iVar1 == 0) goto LAB_0040d7f4;
+              pcVar12 = *(char **)(iVar3 + 0x10);
+            }
+            local_8b3 = 3;
+            strncpy(acStack_674,pcVar12,0xff);
+            strncpy(acStack_574,*(char **)(iVar5 + 0x10),0xff);
+            strncpy(acStack_473,*(char **)(iVar6 + 0x10),0xff);
+            iVar3 = strcmp(*(char **)(iVar7 + 0x10),"static");
+            if (iVar3 != 0) {
+LAB_0040d7b8:
+              system("rm /tmp/connecterror");
+              thunk_FUN_0041a04c(auStack_8b8);
+              goto LAB_0040d7cc;
+            }
+            iVar3 = FUN_004051d8(iVar1,"ip");
+            iVar5 = FUN_004051d8(iVar1,"subnet_mask");
+            iVar6 = FUN_004051d8(iVar1,"gateway");
+            iVar7 = FUN_004051d8(iVar1,"m_dns");
+            iVar1 = FUN_004051d8(iVar1,"s_dns");
+            if ((iVar3 != 0) && (iVar5 != 0)) {
+              iVar10 = local_40 + 1;
+              if (iVar6 == 0) goto LAB_0040d7f8;
+              if ((iVar7 != 0) && (iVar1 != 0)) {
+                local_474 = 1;
+                local_370 = inet_addr(*(char **)(iVar3 + 0x10));
+                local_36c = inet_addr(*(char **)(iVar5 + 0x10));
+                local_368 = inet_addr(*(char **)(iVar6 + 0x10));
+                local_364 = inet_addr(*(char **)(iVar7 + 0x10));
+                local_360 = inet_addr(*(char **)(iVar1 + 0x10));
+                goto LAB_0040d7b8;
+              }
+            }
+          }
+        }
+      }
+    }
+    goto LAB_0040d7f4;
+  }
+  goto LAB_0040dedc;
+LAB_0040dac0:
+  iVar1 = memcmp(auStack_b9c,auStack_e80,0x2e4);
+  if (iVar1 != 0) {
+    FUN_00419630(auStack_b9c);
+  }
+LAB_0040d7f4:
+  iVar10 = local_40 + 1;
+LAB_0040d7f8:
+  local_40 = iVar10;
+  goto LAB_0040d7fc;
+LAB_0040ded4:
+  system("uci set quicksetup.quick_setup.to_show='false' && uci_commit_flash");
+LAB_0040dedc:
+  uVar11 = 0;
+  FUN_00404914(local_3c);
+LAB_0040deec:
+  return uVar11;
+}
+
+
+CALLER FUN_00417938 @ 0x417938 calls [0x00401ca0]
+
+undefined4 FUN_00417938(void)
+
+{
+  FILE *__stream;
+  int iVar1;
+  undefined4 uVar2;
+  char local_20 [20];
+  
+  uVar2 = 0;
+  local_20[0] = '\0';
+  local_20[1] = '\0';
+  local_20[2] = '\0';
+  local_20[3] = '\0';
+  local_20[4] = '\0';
+  local_20[5] = '\0';
+  local_20[6] = '\0';
+  local_20[7] = '\0';
+  local_20[8] = 0;
+  __stream = popen("echo $(getfirm SPECIAL_ID) | tr -d \"\\n\"","r");
+  if (__stream != (FILE *)0x0) {
+    fread(local_20,1,8,__stream);
+    pclose(__stream);
+    local_20[8] = 0;
+    iVar1 = strncmp(local_20,"52550000",8);
+    if (iVar1 == 0) {
+      uVar2 = 1;
+      puts("region is Ru");
+    }
+    else {
+      puts("region is not Ru");
+    }
+  }
+  return uVar2;
+}
+
+
