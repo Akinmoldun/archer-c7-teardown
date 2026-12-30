@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1120" height="720" fill="#0f172a"/>
+  <text x="30" y="42" fill="#f8fafc" font-size="24" font-weight="bold">TP-Link Archer C7 (US) V5.8 — Firmware Teardown Map</text>
+  <text x="30" y="68" fill="#94a3b8" font-size="14">Firmware 1.3.1 Build 20260821 · Qualcomm QCA9563 (AP152 "Dragonfly") · MIPS32r2 big-endian · 16 MiB flash</text>
+
+  <!-- Boot chain -->
+  <text x="30" y="112" fill="#38bdf8" font-size="16" font-weight="bold">Boot chain</text>
+  <g font-size="13" fill="#e2e8f0">
+    <rect x="30" y="125" width="190" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="46" y="150" font-weight="bold">BootROM</text>
+    <text x="46" y="169" fill="#94a3b8">QCA9563 reset vector</text>
+
+    <rect x="250" y="125" width="230" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="266" y="150" font-weight="bold">U-Boot 1.1.4</text>
+    <text x="266" y="169" fill="#94a3b8">fs-uboot partition</text>
+
+    <rect x="510" y="125" width="260" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="526" y="150" font-weight="bold">Linux 3.3.8 (MIPS)</text>
+    <text x="526" y="169" fill="#94a3b8">uImage · LZMA · load 0x80060000</text>
+
+    <rect x="800" y="125" width="290" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="816" y="150" font-weight="bold">SquashFS 4.0 (XZ) rootfs</text>
+    <text x="816" y="169" fill="#94a3b8">file-system partition · 14.1 MB</text>
+
+    <path d="M220 154 H245" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M480 154 H505" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M770 154 H795" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#38bdf8"/></marker>
+    <marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f97316"/></marker>
+  </defs>
+
+  <!-- Init flow -->
+  <text x="30" y="225" fill="#38bdf8" font-size="16" font-weight="bold">Init and start-up</text>
+  <g font-size="13" fill="#e2e8f0">
+    <rect x="30" y="238" width="150" height="54" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="45" y="262" font-weight="bold">/sbin/init</text><text x="45" y="280" fill="#94a3b8">busybox</text>
+
+    <rect x="215" y="238" width="190" height="54" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="230" y="262" font-weight="bold">/etc/inittab</text><text x="230" y="280" fill="#94a3b8">sysinit → rcS S boot</text>
+
+    <rect x="440" y="238" width="260" height="54" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="455" y="262" font-weight="bold">/etc/rc.d/S*</text><text x="455" y="280" fill="#94a3b8">S05defconfig … S99watchdog</text>
+
+    <path d="M180 265 H210" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M405 265 H435" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+    <text x="728" y="256" fill="#94a3b8" font-size="12">S10 boot · S25 netifd · S44 wireless · S45 firewall</text>
+    <text x="728" y="274" fill="#94a3b8" font-size="12">S50 dropbear · tmpServer · uhttpd · S97 cloud · S99 watchdog</text>
+  </g>
+
+  <!-- Attack surface -->
+  <text x="30" y="335" fill="#f97316" font-size="16" font-weight="bold">Attack surface (LAN unless noted)</text>
+  <g font-size="13" fill="#e2e8f0">
+    <rect x="30" y="350" width="330" height="102" rx="8" fill="#1e293b" stroke="#f97316"/>
+    <text x="46" y="376" font-weight="bold">uhttpd — :80 / :443 (0.0.0.0)</text>
+    <text x="46" y="396" fill="#cbd5e1">docroot /www · CGI /cgi-bin/luci</text>
+    <text x="46" y="414" fill="#cbd5e1">Lua bytecode controllers + 65 vendor HTML pages</text>
+    <text x="46" y="432" fill="#94a3b8">WAN blocked by firewall; remote mgmt off by default</text>
+
+    <rect x="390" y="350" width="330" height="102" rx="8" fill="#1e293b" stroke="#f97316"/>
+    <text x="406" y="376" font-weight="bold">tmpServer — 127.0.0.1:20002 (TMPD)</text>
+    <text x="406" y="396" fill="#cbd5e1">local TMP backend · loopback-only check</text>
+    <text x="406" y="414" fill="#cbd5e1">476 funcs · 180 KB · MIPS32 BE</text>
+    <text x="406" y="432" fill="#94a3b8">tddp_execCmd: vsprintf → system()</text>
+
+    <rect x="750" y="350" width="340" height="102" rx="8" fill="#1e293b" stroke="#f97316"/>
+    <text x="766" y="376" font-weight="bold">dropbear — :22</text>
+    <text x="766" y="396" fill="#cbd5e1">root password login enabled</text>
+    <text x="766" y="414" fill="#cbd5e1">host key generated at boot</text>
+    <text x="766" y="432" fill="#94a3b8">WAN blocked; LAN management open</text>
+
+    <rect x="30" y="472" width="330" height="82" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="46" y="496" font-weight="bold">tddp — UDP / factory mode</text>
+    <text x="46" y="514" fill="#cbd5e1">TDDP v1/v2 command handler</text>
+    <text x="46" y="532" fill="#94a3b8">starts only if factory.factorymode.enable=yes</text>
+
+    <rect x="390" y="472" width="330" height="82" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="406" y="496" font-weight="bold">tdpServer / pfclient / cloud-*</text>
+    <text x="406" y="514" fill="#cbd5e1">OneMesh sync, cloud connector</text>
+    <text x="406" y="532" fill="#94a3b8">launched by S50tmpServer</text>
+
+    <rect x="750" y="472" width="340" height="82" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="766" y="496" font-weight="bold">miniupnpd — WAN (SSDP 1900)</text>
+    <text x="766" y="514" fill="#cbd5e1">UPnP / NAT-PMP, secure_mode=1</text>
+    <text x="766" y="532" fill="#94a3b8">started by iface hotplug when enabled</text>
+  </g>
+
+  <!-- Flash map -->
+  <text x="30" y="595" fill="#38bdf8" font-size="16" font-weight="bold">Flash partition map (16 MiB)</text>
+  <g font-size="11" fill="#e2e8f0">
+    <rect x="30" y="610" width="80" height="34" fill="#334155"/><text x="38" y="631">factory-boot</text>
+    <rect x="110" y="610" width="80" height="34" fill="#475569"/><text x="126" y="631">fs-uboot</text>
+    <rect x="190" y="610" width="70" height="34" fill="#334155"/><text x="196" y="625">ptable</text><text x="196" y="638">radio</text>
+    <rect x="260" y="610" width="120" height="34" fill="#334155"/><text x="266" y="625">mac / pin /</text><text x="266" y="638">product-info</text>
+    <rect x="380" y="610" width="60" height="34" fill="#475569"/><text x="386" y="625">os-</text><text x="386" y="638">image</text>
+    <rect x="440" y="610" width="452" height="34" fill="#0ea5e9"/><text x="600" y="632" fill="#0f172a" font-weight="bold">file-system (SquashFS, 0xde0000)</text>
+    <rect x="892" y="610" width="90" height="34" fill="#334155"/><text x="898" y="625">log/cert/</text><text x="898" y="638">default-cfg</text>
+    <text x="30" y="668" fill="#94a3b8" font-size="12">Sourced from fwup-ptn text block in the .bin header. Offsets: os-image 0xc0000 (0x120000), file-system 0x1e0000 (0xde0000).</text>
+    <text x="30" y="690" fill="#94a3b8" font-size="12">Carved payloads in file: kernel uImage @ 0x1340e · SquashFS @ 0x120a88 · U-Boot banner @ 0x5574.</text>
+  </g>
+</svg>
