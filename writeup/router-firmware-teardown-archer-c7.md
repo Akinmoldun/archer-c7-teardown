@@ -357,7 +357,7 @@ I wrote two small post-scripts:
 
 Output files:
 - `ghidra/tmpServer_index.txt` — all 476 functions with addresses, sizes and matched keywords.
-- `ghidra/tmpServer_decomp.txt` — 52 decompiled functions.
+- `ghidra/tmpServer_decomp_part1.txt`, `ghidra/tmpServer_decomp_part2.txt`, `ghidra/tmpServer_decomp_part3.txt` — 52 decompiled functions, split into 3 parts. Join them with `cat ghidra/tmpServer_decomp_part*.txt > ghidra/tmpServer_decomp.txt`.
 - `ghidra/tmpServer_callers.txt`, `ghidra/tmpServer_targets.txt` — callers and socket setup.
 
 ### 7.2 The TMPD server loop
@@ -593,7 +593,7 @@ Artifacts in the local analysis workspace (vendor binaries, the extracted rootfs
 | `extract/rootfs/squashfs-root/` | extracted rootfs |
 | `ghidra/prj.rep` | Ghidra project with analyzed `tmpServer` |
 | `ghidra/tmpServer_index.txt` | 476 functions: address, size, string hits |
-| `ghidra/tmpServer_decomp.txt` | 52 decompiled functions |
+| `ghidra/tmpServer_decomp_part1.txt` … `part3.txt` | 52 decompiled functions, split into 3 parts (join with `cat ghidra/tmpServer_decomp_part*.txt > ghidra/tmpServer_decomp.txt`) |
 | `ghidra/tmpServer_callers.txt` | callers of `system`/`popen`/`execv`/accept paths |
 | `ghidra/tmpServer_targets.txt` | socket setup and dispatch decompilation |
 | `ghidra/scripts/` | the Ghidra post-scripts used |
