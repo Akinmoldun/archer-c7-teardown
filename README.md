@@ -37,7 +37,7 @@ The firmware is a standard OpenWrt-based TP-Link build. The web admin is `uhttpd
 | `writeup/router-firmware-teardown-archer-c7.md` | Full 10-step writeup with findings, limits, reproduce steps and a cheat sheet. |
 | `writeup/assets/` | Diagrams embedded in the writeup. |
 | `ghidra/tmpServer_index.txt` | All 476 functions in `tmpServer`: address, size, string hits. |
-| `ghidra/tmpServer_decomp.txt` | 52 decompiled functions from Ghidra headless. |
+| `ghidra/tmpServer_decomp_part1.txt`, `ghidra/tmpServer_decomp_part2.txt`, `ghidra/tmpServer_decomp_part3.txt` | 52 decompiled functions from Ghidra headless, split into 3 parts. Join them with `cat ghidra/tmpServer_decomp_part*.txt > ghidra/tmpServer_decomp.txt`. |
 | `ghidra/tmpServer_callers.txt` | Callers of `system`, `popen`, `execv` and the accept path. |
 | `ghidra/tmpServer_targets.txt` | Socket setup and dispatch decompilation. |
 | `ghidra/scripts/` | Ghidra post-scripts used to export the data. |

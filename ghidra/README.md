@@ -7,12 +7,20 @@ This folder holds the Ghidra headless results for `/usr/bin/tmpServer` from the 
 | File | Contents |
 |------|----------|
 | `tmpServer_index.txt` | All 476 functions (plus PLT imports): address, size, matched keywords. |
-| `tmpServer_decomp.txt` | 52 decompiled functions selected by string hits. |
+| `tmpServer_decomp_part1.txt`, `tmpServer_decomp_part2.txt`, `tmpServer_decomp_part3.txt` | 52 decompiled functions selected by string hits, split into 3 parts. Join them with `cat tmpServer_decomp_part*.txt > tmpServer_decomp.txt`. |
 | `tmpServer_callers.txt` | Callers of `system`, `popen`, `execv` and the accept path. |
 | `tmpServer_targets.txt` | Decompiled socket setup and session/service dispatch. |
 | `scripts/DumpDecomp.java` | Decompiles functions that reference selected strings. |
 | `scripts/Callers.java` | Finds and decompiles callers of key functions. |
 | `scripts/DecompileTargets.java` | Decompiles named target functions (socket setup, accept loop, dispatch). |
+
+The decompilation dump is stored in 3 parts because the upload tool has a size limit per file. Join the parts before reading:
+
+```bash
+cat tmpServer_decomp_part*.txt > tmpServer_decomp.txt
+```
+
+The joined file is 75,006 bytes and holds 52 functions, in the same order as in the Ghidra output.
 
 The Ghidra project database (`prj.gpr`, `prj.rep/`) is not committed. Rebuild it with the steps below.
 
