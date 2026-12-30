@@ -1,0 +1,15 @@
+# Vendor firmware binaries and carved images (not redistributed)
+firmware/
+extract/
+
+# Local tool installs
+ghidra-tools/
+
+# Ghidra project database (large; regenerate with the scripts)
+ghidra/prj.gpr
+ghidra/prj.rep/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
